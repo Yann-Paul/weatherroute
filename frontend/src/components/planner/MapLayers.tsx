@@ -180,13 +180,45 @@ export function useMapOverlays() {
   return { state, toggle, setOpacity };
 }
 
-// Filled by strava-heatmap-extension/ (content.js) with the viewer's own Strava
-// heatmap cookies; the map sends them along with Strava tile requests.
+// The viewer's own Strava heatmap cookies, pasted into StravaCookieBox (or filled
+// by strava-heatmap-extension/ content.js); the map sends them along with Strava
+// tile requests.
 const STRAVA_COOKIE_KEY = "stravaHeatmapCookie";
+// The only cookies the tile server checks; the login session is never kept.
+const STRAVA_COOKIE_NAMES = ["_strava_idcf", "CloudFront-Key-Pair-Id", "CloudFront-Policy", "CloudFront-Signature"];
 
 function readStravaCookie(): string | null {
   try {
     return localStorage.getItem(STRAVA_COOKIE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function saveStravaCookie(cookie: string) {
+  localStorage.setItem(STRAVA_COOKIE_KEY, cookie);
+  window.dispatchEvent(new Event("strava-heatmap-cookie"));
+}
+
+/** Picks the four heatmap cookies out of whatever was pasted: "Copy as cURL"
+ * (bash or cmd, Chrome/Edge/Firefox), a raw Cookie header, or rows copied from
+ * DevTools' cookie table (name<TAB>value). Everything else, e.g. the login
+ * session cookie, is dropped. */
+function parseStravaCookies(text: string): { cookie: string | null; missing: string[] } {
+  const clean = text.replace(/\^/g, ""); // cmd-style cURL escapes with ^
+  const pairs = STRAVA_COOKIE_NAMES.map((n) => [n, clean.match(new RegExp(`${n}[=\\s]+([\\w.~%+/=-]+)`))?.[1]]);
+  const missing = pairs.filter(([, v]) => !v).map(([n]) => n as string);
+  return { cookie: missing.length ? null : pairs.map(([n, v]) => `${n}=${v}`).join("; "), missing };
+}
+
+/** Expiry from the CloudFront-Policy cookie (base64 JSON, CloudFront's -_~ alphabet). */
+function stravaCookieExpiry(cookie: string): Date | null {
+  const policy = cookie.match(/CloudFront-Policy=([^;\s]+)/)?.[1];
+  if (!policy) return null;
+  try {
+    const json = JSON.parse(atob(policy.replace(/-/g, "+").replace(/_/g, "=").replace(/~/g, "/")));
+    const t = json.Statement?.[0]?.Condition?.DateLessThan?.["AWS:EpochTime"];
+    return typeof t === "number" ? new Date(t * 1000) : null;
   } catch {
     return null;
   }
@@ -201,15 +233,76 @@ export function stravaTransformRequest(url: string) {
   return cookie ? { url, headers: { "X-Strava-Cookie": cookie } } : undefined;
 }
 
-/** True once the extension has provided Strava cookies for this viewer. */
-function useStravaHeatmapAvailable() {
-  const [available, setAvailable] = useState(() => readStravaCookie() !== null);
+/** The viewer's stored Strava cookies; updates when they are pasted or renewed. */
+function useStravaCookie() {
+  const [cookie, setCookie] = useState(readStravaCookie);
   useEffect(() => {
-    const update = () => setAvailable(readStravaCookie() !== null);
+    const update = () => setCookie(readStravaCookie());
     window.addEventListener("strava-heatmap-cookie", update);
     return () => window.removeEventListener("strava-heatmap-cookie", update);
   }, []);
-  return available;
+  return cookie;
+}
+
+/** Below the Strava layer toggle: status line while the cookies are valid,
+ * otherwise a short guide plus a paste field that saves as soon as all four
+ * cookies are found. */
+function StravaCookieBox() {
+  const s = useT().routePlanner.layers.strava;
+  const cookie = useStravaCookie();
+  const [editing, setEditing] = useState(false);
+  const [missing, setMissing] = useState<string[]>([]);
+  const [now] = useState(Date.now); // fresh on every menu open (box remounts)
+  const expiry = cookie ? stravaCookieExpiry(cookie) : null;
+  const expired = expiry !== null && expiry.getTime() < now;
+
+  if (cookie && !expired && !editing) {
+    return (
+      <p className="pl-6 text-[10px] text-muted-foreground">
+        {expiry ? s.validUntil(expiry.toLocaleString(undefined, { dateStyle: "short", timeStyle: "short" })) : s.saved}{" "}
+        <button type="button" className="underline hover:text-foreground" onClick={() => setEditing(true)}>
+          {s.renew}
+        </button>
+      </p>
+    );
+  }
+
+  function onInput(text: string) {
+    const parsed = parseStravaCookies(text);
+    if (parsed.cookie) {
+      saveStravaCookie(parsed.cookie);
+      setEditing(false);
+      setMissing([]);
+      toast.success(s.saved);
+    } else {
+      setMissing(text.trim() ? parsed.missing : []);
+    }
+  }
+
+  return (
+    <div className="ml-6 space-y-1.5 rounded-md bg-muted/60 p-2 text-[11px] leading-snug">
+      <p className="font-medium">{expired ? s.expired : s.setupTitle}</p>
+      <ol className="list-decimal space-y-0.5 pl-4 text-muted-foreground">
+        <li>
+          <a href="https://www.strava.com/maps/global-heatmap" target="_blank" rel="noreferrer" className="text-primary underline">
+            {s.step1}
+          </a>
+        </li>
+        <li>{s.step2}</li>
+        <li>{s.step3}</li>
+        <li>{s.step4}</li>
+      </ol>
+      <textarea
+        rows={2}
+        spellCheck={false}
+        placeholder={s.placeholder}
+        onChange={(e) => onInput(e.target.value)}
+        className="w-full resize-none rounded border border-input bg-background p-1 font-mono text-[10px] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+      />
+      {missing.length > 0 && <p className="text-destructive">{s.missing(missing.join(", "))}</p>}
+      <p className="text-[10px] text-muted-foreground">{s.privacy}</p>
+    </div>
+  );
 }
 
 // Thematic groups for the layer menu; group and category order also defines
@@ -606,7 +699,6 @@ export function LayersMenu({
   const ly = t.routePlanner.layers;
   const [popoverOpen, setPopoverOpen] = useState(false);
   const tourPoisActive = tourStep === "pois";
-  const stravaAvailable = useStravaHeatmapAvailable();
 
   useEffect(() => {
     if (tourStep !== undefined && !tourPoisActive) setPopoverOpen(false);
@@ -748,7 +840,8 @@ export function LayersMenu({
             {mapOverlayRow("cycling", ly.baseCycling)}
             {mapOverlayRow("roads", ly.baseRoads)}
             {mapOverlayRow("transit", ly.baseTransit)}
-            {stravaAvailable && mapOverlayRow("strava", ly.stravaHeatmap)}
+            {mapOverlayRow("strava", ly.stravaHeatmap)}
+            {mapOverlays.strava.enabled && <StravaCookieBox />}
           </div>
 
           <div className="h-px bg-border" />
@@ -993,8 +1086,11 @@ export function TransitOverlayLayer({ opacity }: { opacity: number }) {
  * on top of whichever base map is currently active. Strava serves z ≤ 15;
  * MapLibre overzooms beyond that. */
 export function StravaHeatmapOverlayLayer({ opacity }: { opacity: number }) {
+  // Remount on new cookies so tiles that failed without them are fetched again.
+  const cookie = useStravaCookie();
   return (
     <TileOverlayLayer
+      key={cookie ?? ""}
       id="strava-overlay"
       tiles={STRAVA_TILES}
       maxzoom={15}

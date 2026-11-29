@@ -246,9 +246,15 @@ Unter **Kartenebenen → Karten überlagern** gibt es die Ebene **„Strava-Heat
 (Strava Global Heatmap, Aktivität `ride`, rot eingefärbt, Deckkraft regelbar). Jeder Nutzer verwendet
 seinen **eigenen** Strava-Account — lokal wie auf https://followthesun.onrender.com.
 
-- **Ablauf**: Die Browser-Erweiterung in `strava-heatmap-extension/` liest die Heatmap-Cookies deines
-  Strava-Logins und legt sie auf den WeatherRoute-Seiten im `localStorage` ab (`stravaHeatmapCookie`).
-  Die Karte schickt sie bei Strava-Kachelanfragen als Header `X-Strava-Cookie` mit
+- **Verbinden ohne Erweiterung** (Standardweg, auch auf Render): Ebene einschalten → darunter erscheint
+  eine Kurzanleitung mit Eingabefeld. Auf der Strava-Heatmap F12 → *Netzwerk* → F5 → Rechtsklick auf die
+  oberste Zeile → *Kopieren → Als cURL kopieren* → ins Feld einfügen. Das Feld erkennt cURL (bash/cmd,
+  Chrome/Edge/Firefox), einen Cookie-Header oder kopierte Zeilen der DevTools-Cookietabelle, behält nur
+  die vier Heatmap-Cookies und speichert sofort (`StravaCookieBox` in `MapLayers.tsx`). Es zeigt, bis wann
+  die Cookies gelten (aus `CloudFront-Policy`), und fragt nach Ablauf (24 h) erneut. Eine Webseite kann
+  fremde Cookies nicht selbst lesen; nur die Erweiterung (unten) automatisiert das Erneuern.
+- **Ablauf**: Die Cookies liegen im `localStorage` (`stravaHeatmapCookie`), gefüllt über das Feld oder die
+  Browser-Erweiterung in `strava-heatmap-extension/`. Die Karte schickt sie bei Strava-Kachelanfragen als Header `X-Strava-Cookie` mit
   (`stravaTransformRequest` in `MapLayers.tsx`, nur an den eigenen Server). Das Backend
   (`GET /api/tiles/strava/{z}/{x}/{y}.png`) reicht sie an Strava weiter, färbt die grauen Originalkacheln
   ein (`api_app._colorize_heat`) und **speichert nichts**.
@@ -263,8 +269,8 @@ seinen **eigenen** Strava-Account — lokal wie auf https://followthesun.onrende
 - **Erlaubte Seiten**: `manifest.json` → `content_scripts.matches` (Render-URL, `localhost:5173`,
   `localhost:8000`/`127.0.0.1:8000`). Neue Domain → dort eintragen und Erweiterung neu laden. Keine
   Platzhalter wie `*.onrender.com` verwenden, sonst gehen die Cookies an fremde Seiten.
-- **Handy**: Chrome (Android) und Safari (iOS) unterstützen solche Erweiterungen nicht; dort erscheint
-  die Ebene nicht.
+- **Handy**: Chrome (Android) und Safari (iOS) haben weder Erweiterungen noch DevTools; dort lässt sich
+  die Ebene nicht verbinden.
 - **Farbe ändern**: `black=`/`white=` in `_colorize_heat` (wenig/viel Verkehr) und den Cache-Parameter
   `?c=` in `STRAVA_TILES` (`MapLayers.tsx`) mitändern, sonst zeigt der Browser 24 h die alten Kacheln.
 - **Wenn die Ebene leer bleibt**: bei Strava einloggen bzw. Erweiterungs-Symbol klicken, oder Strava hat

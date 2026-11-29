@@ -12,9 +12,9 @@
     "semantic_hash": "74b9b3f50958393109ad3283e23aa872"
   },
   "api_app.py": {
-    "mtime": 1789668382.5980542,
-    "seen": 1789668425.6758547,
-    "ast_hash": "be150f7972a736959e7479789fede026",
+    "mtime": 1795912053.3789823,
+    "seen": 1795912207.952888,
+    "ast_hash": "758575617fe4cf3b63259965771fb110",
     "semantic_hash": ""
   },
   "data/city_ids_by_country.json": {
@@ -26,7 +26,7 @@
   "data/european_city_climate_normals.json": {
     "mtime": 1788699870.354902,
     "seen": 1789669984.296559,
-    "ast_hash": "5ad1aeed80c497056330a8206c883001",
+    "ast_hash": "",
     "semantic_hash": ""
   },
   "data/german_city_names.json": {
@@ -108,10 +108,10 @@
     "semantic_hash": "baac7d8cd2475b2d9f418642406a76af"
   },
   "frontend/src/components/gpx/GpxRouteMap.tsx": {
-    "mtime": 1789636874.0874693,
-    "seen": 1789645038.3113985,
-    "ast_hash": "57c45bb2f824f6e205cae30318b8a00a",
-    "semantic_hash": "57c45bb2f824f6e205cae30318b8a00a"
+    "mtime": 1795912053.394003,
+    "seen": 1795912207.952888,
+    "ast_hash": "39f5feb9686eea0b1b44da2709cee5cd",
+    "semantic_hash": ""
   },
   "frontend/src/components/gpx/GpxTemperatureChart.tsx": {
     "mtime": 1788814801.7331238,
@@ -192,9 +192,9 @@
     "semantic_hash": "9a3068dac77db6ee732aaa7ff48824ae"
   },
   "frontend/src/components/planner/MapLayers.tsx": {
-    "mtime": 1789647005.74525,
-    "seen": 1789647706.7592487,
-    "ast_hash": "55d8159116ff8c6fee7b080b20ab4353",
+    "mtime": 1795977394.7365434,
+    "seen": 1795977501.2645843,
+    "ast_hash": "74968247e14652e29d3fdad61313c942",
     "semantic_hash": ""
   },
   "frontend/src/components/planner/PlannerPage.tsx": {
@@ -216,9 +216,9 @@
     "semantic_hash": "03b801df9c22a29403f388536da39b04"
   },
   "frontend/src/components/planner/RoutePlannerPage.tsx": {
-    "mtime": 1789668384.6106894,
-    "seen": 1789668425.680882,
-    "ast_hash": "7cd3e9b12825d787a4be4792a08935c3",
+    "mtime": 1795912053.3869877,
+    "seen": 1795912207.952888,
+    "ast_hash": "010720a3534bef5485de721bc6e9a0f8",
     "semantic_hash": ""
   },
   "frontend/src/components/planner/RoutePlannerTour.tsx": {
@@ -480,9 +480,9 @@
     "semantic_hash": "e93d7cc7d7bc0bb6931ba005effa85d9"
   },
   "frontend/src/i18n/translations.ts": {
-    "mtime": 1789668388.4027448,
-    "seen": 1789668425.6868718,
-    "ast_hash": "a04b45820285c541fdfab5cba7e029b9",
+    "mtime": 1795977357.449849,
+    "seen": 1795977501.2785769,
+    "ast_hash": "12a105434fad38ef982f0b8b0f8ffae9",
     "semantic_hash": ""
   },
   "frontend/src/i18n/useT.ts": {
@@ -648,9 +648,9 @@
     "semantic_hash": "8a6643a420fdad6bfb583523bc6cef16"
   },
   "README.md": {
-    "mtime": 1789669952.5173273,
-    "seen": 1789669984.296559,
-    "ast_hash": "1a55c25edb66988f285b0b78bae1c35c",
+    "mtime": 1795977483.8631568,
+    "seen": 1795977501.2885919,
+    "ast_hash": "f65f9259ed18680e1dd34b65cb132b01",
     "semantic_hash": ""
   },
   "docker-compose.brouter.yml": {
@@ -672,10 +672,10 @@
     "semantic_hash": "a8c92245719e49623a1c0eaf64cad924"
   },
   "requirements.txt": {
-    "mtime": 1788699870.1945364,
-    "seen": 1789645038.3113985,
-    "ast_hash": "1f4c1ccc3b3b224b431302e8571c6443",
-    "semantic_hash": "1f4c1ccc3b3b224b431302e8571c6443"
+    "mtime": 1795911513.3394582,
+    "seen": 1795912207.952888,
+    "ast_hash": "1ee67efa7e727229cf8a7e2db51696c1",
+    "semantic_hash": ""
   },
   "frontend/public/icons/apple-touch-icon.png": {
     "mtime": 1788699870.4827683,
@@ -729,6 +729,42 @@
     "mtime": 1788699870.4180174,
     "seen": 1789647706.7592487,
     "ast_hash": "9f17779dab3522e101c1b7f891f1ac0b",
+    "semantic_hash": ""
+  },
+  ".codex/hooks.json": {
+    "mtime": 1790003038.0885863,
+    "seen": 1795912207.952888,
+    "ast_hash": "79d778c20c337612cf957aceb8146a94",
+    "semantic_hash": ""
+  },
+  "strava-heatmap-extension/background.js": {
+    "mtime": 1795912074.7201138,
+    "seen": 1795912207.952888,
+    "ast_hash": "9dff4db8c3c008347a87cfddd489e6ee",
+    "semantic_hash": ""
+  },
+  "strava-heatmap-extension/content.js": {
+    "mtime": 1795912075.5505772,
+    "seen": 1795912207.952888,
+    "ast_hash": "8ae92be048dcdb22e2bd7533b775c1c8",
+    "semantic_hash": ""
+  },
+  "strava-heatmap-extension/manifest.json": {
+    "mtime": 1795912073.8558621,
+    "seen": 1795912207.952888,
+    "ast_hash": "ab0c32504a9a16f94b1535375e00f243",
+    "semantic_hash": ""
+  },
+  "test_strava_tiles.py": {
+    "mtime": 1795912076.4267242,
+    "seen": 1795912207.952888,
+    "ast_hash": "4329161a6af9df23f03f5a7a61fe4e66",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1790003038.089965,
+    "seen": 1795912207.952888,
+    "ast_hash": "8a6643a420fdad6bfb583523bc6cef16",
     "semantic_hash": ""
   }
 }
