@@ -125,6 +125,12 @@ const TRANSIT_STYLE: maplibregl.StyleSpecification = {
 
 export const TRANSIT_STYLES = { light: TRANSIT_STYLE, dark: TRANSIT_STYLE };
 
+// Strava heatmap with each viewer's own Strava login (strava-heatmap-extension/),
+// proxied by api_app.py: /api/tiles/strava/... (see stravaTransformRequest).
+// ?c= busts the 24 h browser tile cache: bump it when api_app._colorize_heat's colors change.
+const STRAVA_TILES = ["/api/tiles/strava/{z}/{x}/{y}.png?c=red"];
+const STRAVA_ATTRIBUTION = '© <a href="https://www.strava.com/maps/global-heatmap">Strava</a>';
+
 export type BaseLayer = "standard" | "topo" | "cycling" | "roads" | "transit";
 
 const BASE_STYLES: Record<Exclude<BaseLayer, "standard">, { light: maplibregl.StyleSpecification; dark: maplibregl.StyleSpecification }> = {
@@ -146,7 +152,7 @@ export function baseLayerStyles(base: BaseLayer) {
 // pattern as RainRadarLayer, so e.g. cycling infrastructure can be shown
 // semi-transparently over the standard or topographic base map at once.
 
-export type TileOverlayKey = "topo" | "cycling" | "roads" | "transit";
+export type TileOverlayKey = "topo" | "cycling" | "roads" | "transit" | "strava";
 
 export type TileOverlayState = { enabled: boolean; opacity: number };
 
@@ -157,6 +163,7 @@ export const DEFAULT_MAP_OVERLAYS: MapOverlaysState = {
   cycling: { enabled: false, opacity: 0.6 },
   roads: { enabled: false, opacity: 0.6 },
   transit: { enabled: false, opacity: 0.6 },
+  strava: { enabled: false, opacity: 0.8 },
 };
 
 export function useMapOverlays() {
@@ -171,6 +178,38 @@ export function useMapOverlays() {
   }
 
   return { state, toggle, setOpacity };
+}
+
+// Filled by strava-heatmap-extension/ (content.js) with the viewer's own Strava
+// heatmap cookies; the map sends them along with Strava tile requests.
+const STRAVA_COOKIE_KEY = "stravaHeatmapCookie";
+
+function readStravaCookie(): string | null {
+  try {
+    return localStorage.getItem(STRAVA_COOKIE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+/** Map `transformRequest`: attaches the viewer's Strava cookies to Strava tile
+ * requests — only same-origin ones to api_app.py's proxy, never to third parties. */
+export function stravaTransformRequest(url: string) {
+  const u = new URL(url, window.location.href);
+  if (u.origin !== window.location.origin || !u.pathname.startsWith("/api/tiles/strava/")) return undefined;
+  const cookie = readStravaCookie();
+  return cookie ? { url, headers: { "X-Strava-Cookie": cookie } } : undefined;
+}
+
+/** True once the extension has provided Strava cookies for this viewer. */
+function useStravaHeatmapAvailable() {
+  const [available, setAvailable] = useState(() => readStravaCookie() !== null);
+  useEffect(() => {
+    const update = () => setAvailable(readStravaCookie() !== null);
+    window.addEventListener("strava-heatmap-cookie", update);
+    return () => window.removeEventListener("strava-heatmap-cookie", update);
+  }, []);
+  return available;
 }
 
 // Thematic groups for the layer menu; group and category order also defines
@@ -567,6 +606,7 @@ export function LayersMenu({
   const ly = t.routePlanner.layers;
   const [popoverOpen, setPopoverOpen] = useState(false);
   const tourPoisActive = tourStep === "pois";
+  const stravaAvailable = useStravaHeatmapAvailable();
 
   useEffect(() => {
     if (tourStep !== undefined && !tourPoisActive) setPopoverOpen(false);
@@ -708,6 +748,7 @@ export function LayersMenu({
             {mapOverlayRow("cycling", ly.baseCycling)}
             {mapOverlayRow("roads", ly.baseRoads)}
             {mapOverlayRow("transit", ly.baseTransit)}
+            {stravaAvailable && mapOverlayRow("strava", ly.stravaHeatmap)}
           </div>
 
           <div className="h-px bg-border" />
@@ -943,6 +984,21 @@ export function TransitOverlayLayer({ opacity }: { opacity: number }) {
       tiles={TRANSIT_TILES}
       maxzoom={18}
       attribution={TRANSIT_ATTRIBUTION}
+      opacity={opacity}
+    />
+  );
+}
+
+/** Strava global cycling heatmap (personal use, viewer's own Strava login) overlaid
+ * on top of whichever base map is currently active. Strava serves z ≤ 15;
+ * MapLibre overzooms beyond that. */
+export function StravaHeatmapOverlayLayer({ opacity }: { opacity: number }) {
+  return (
+    <TileOverlayLayer
+      id="strava-overlay"
+      tiles={STRAVA_TILES}
+      maxzoom={15}
+      attribution={STRAVA_ATTRIBUTION}
       opacity={opacity}
     />
   );

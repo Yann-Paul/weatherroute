@@ -111,6 +111,8 @@ import {
   simplifyPoints,
   TopoOverlayLayer,
   TransitOverlayLayer,
+  StravaHeatmapOverlayLayer,
+  stravaTransformRequest,
   useMapOverlays,
   usePoiOverlay,
   WindExposureLayer,
@@ -332,6 +334,7 @@ function RouteMapView({
       zoom={6}
       className="h-full w-full"
       styles={baseLayerStyles(baseLayer)}
+      transformRequest={stravaTransformRequest}
     >
       <ClickCapture onMapClick={onMapClick} />
       <FitOnce coordinates={points.map((p) => [p.lon, p.lat])} />
@@ -340,6 +343,7 @@ function RouteMapView({
       {mapOverlays.cycling.enabled && <CyclingOverlayLayer opacity={mapOverlays.cycling.opacity} />}
       {mapOverlays.roads.enabled && <RoadsOverlayLayer opacity={mapOverlays.roads.opacity} />}
       {mapOverlays.transit.enabled && <TransitOverlayLayer opacity={mapOverlays.transit.opacity} />}
+      {mapOverlays.strava.enabled && <StravaHeatmapOverlayLayer opacity={mapOverlays.strava.opacity} />}
       {radarTileUrl && <RainRadarLayer tileUrl={radarTileUrl} opacity={radarOpacity} />}
       {overlays.forest && windShelter && <ForestLayer data={windShelter.forest} />}
       {routeLine.length > 1 && (

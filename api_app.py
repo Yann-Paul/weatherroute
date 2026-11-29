@@ -18,11 +18,12 @@ from pathlib import Path
 import concurrent.futures
 import difflib
 import hashlib
+import io
 import math
 import time
 import xml.etree.ElementTree as ET
 import pycountry
-from fastapi import FastAPI, HTTPException, Query, UploadFile, File, Form
+from fastapi import FastAPI, HTTPException, Query, UploadFile, File, Form, Request
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel
@@ -30,6 +31,7 @@ from typing import Any, List, Optional
 
 import numpy as np
 import requests
+from PIL import Image, ImageOps
 
 from module import (
     find_optimal_route,
@@ -1641,6 +1643,56 @@ def oepnv_tile(z: int, x: int, y: int):
         content=resp.content,
         media_type="image/png",
         headers={"Cache-Control": "public, max-age=604800"},
+    )
+
+
+# Strava global heatmap, personal use only: every viewer brings their own
+# Strava login. The browser extension in strava-heatmap-extension/ hands the
+# viewer's heatmap cookies to the page, the map sends them along as
+# X-Strava-Cookie (MapLayers.tsx stravaTransformRequest), and this proxy
+# forwards them to Strava -- stateless, nothing is stored or logged -- and tints
+# the grayscale tile. Strava permits heatmap use for tracing into OSM only;
+# anything beyond personal use needs a Strava Metro license.
+# ponytail: Strava changes this URL every year or so; the current one is on
+# wiki.openstreetmap.org/wiki/Strava. Activity "ride" = all bike types.
+_STRAVA_TILE_URL = "https://content-a.strava.com/identified/globalheat/ride/grayscale/{z}/{x}/{y}.png?v=20"
+
+
+def _colorize_heat(png: bytes) -> bytes:
+    """Tint Strava's grayscale heat tile (opaque L, black = no activity)
+    dark->bright red so it reads on light and dark base maps alike; intensity drives
+    both color and transparency. sqrt lifts the many faint paths (median ~40/255)."""
+    heat = Image.open(io.BytesIO(png)).convert("L").point(lambda v: round(255 * (v / 255) ** 0.5))
+    out = ImageOps.colorize(heat, black="#c40000", white="#ff3b3b").convert("RGBA")
+    out.putalpha(heat)
+    buf = io.BytesIO()
+    out.save(buf, "PNG")
+    return buf.getvalue()
+
+
+@app.get("/api/tiles/strava/{z}/{x}/{y}.png")
+def strava_tile(z: int, x: int, y: int, request: Request):
+    cookie = request.headers.get("x-strava-cookie", "").strip()
+    if not cookie:
+        raise HTTPException(401, "Strava-Cookie fehlt (Browser-Erweiterung installiert?)")
+    if len(cookie) > 8192:
+        raise HTTPException(400, "Ungültiger Strava-Cookie")
+    try:
+        resp = requests.get(
+            _STRAVA_TILE_URL.format(z=z, x=x, y=y),
+            headers={"Cookie": cookie, "User-Agent": "Mozilla/5.0", "Referer": "https://www.strava.com/"},
+            timeout=10,
+        )
+    except requests.RequestException as e:
+        raise HTTPException(502, f"Strava nicht erreichbar: {e}")
+    if resp.status_code in (401, 403):
+        raise HTTPException(502, "Strava-Cookies abgelaufen: im Browser bei Strava einloggen")
+    if not resp.ok:
+        raise HTTPException(404 if resp.status_code == 404 else 502, "Strava-Kachel nicht verfügbar")
+    return Response(
+        content=_colorize_heat(resp.content),
+        media_type="image/png",
+        headers={"Cache-Control": "private, max-age=86400"},
     )
 
 

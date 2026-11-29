@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "WeatherRoute Strava-Heatmap",
+  "version": "2.0",
+  "description": "Zeigt die Strava-Heatmap in WeatherRoute mit deinem eigenen Strava-Login (nur Eigengebrauch).",
+  "permissions": ["cookies", "alarms"],
+  "host_permissions": ["https://*.strava.com/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://followthesun.onrender.com/*",
+        "http://localhost:5173/*",
+        "http://localhost:8000/*",
+        "http://127.0.0.1:8000/*"
+      ],
+      "js": ["content.js"]
+    }
+  ],
+  "action": { "default_title": "Strava-Cookies jetzt erneuern" }
+}

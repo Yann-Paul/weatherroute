@@ -25,8 +25,8 @@
   },
   "data/european_city_climate_normals.json": {
     "mtime": 1788699870.354902,
-    "seen": 1789645038.3113985,
-    "ast_hash": "",
+    "seen": 1789669984.296559,
+    "ast_hash": "5ad1aeed80c497056330a8206c883001",
     "semantic_hash": ""
   },
   "data/german_city_names.json": {
@@ -648,10 +648,10 @@
     "semantic_hash": "8a6643a420fdad6bfb583523bc6cef16"
   },
   "README.md": {
-    "mtime": 1789595283.6871684,
-    "seen": 1789645038.3113985,
-    "ast_hash": "6632bb6b58e9247d5a3b17da795fd70f",
-    "semantic_hash": "6632bb6b58e9247d5a3b17da795fd70f"
+    "mtime": 1789669952.5173273,
+    "seen": 1789669984.296559,
+    "ast_hash": "1a55c25edb66988f285b0b78bae1c35c",
+    "semantic_hash": ""
   },
   "docker-compose.brouter.yml": {
     "mtime": 1788699870.1528974,

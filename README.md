@@ -240,6 +240,40 @@ Siehe [Lokale BRouter-Instanz](#starten) für den optionalen Eigenbetrieb der Ro
 
 ## Aktuelle Änderungen
 
+### Strava-Heatmap als Kartenebene (eigener Strava-Login, nur Eigengebrauch)
+
+Unter **Kartenebenen → Karten überlagern** gibt es die Ebene **„Strava-Heatmap (Rad)“**
+(Strava Global Heatmap, Aktivität `ride`, rot eingefärbt, Deckkraft regelbar). Jeder Nutzer verwendet
+seinen **eigenen** Strava-Account — lokal wie auf https://followthesun.onrender.com.
+
+- **Ablauf**: Die Browser-Erweiterung in `strava-heatmap-extension/` liest die Heatmap-Cookies deines
+  Strava-Logins und legt sie auf den WeatherRoute-Seiten im `localStorage` ab (`stravaHeatmapCookie`).
+  Die Karte schickt sie bei Strava-Kachelanfragen als Header `X-Strava-Cookie` mit
+  (`stravaTransformRequest` in `MapLayers.tsx`, nur an den eigenen Server). Das Backend
+  (`GET /api/tiles/strava/{z}/{x}/{y}.png`) reicht sie an Strava weiter, färbt die grauen Originalkacheln
+  ein (`api_app._colorize_heat`) und **speichert nichts**.
+- **Cookies**: Weitergegeben werden nur `_strava_idcf`, `CloudFront-Key-Pair-Id`, `CloudFront-Policy`,
+  `CloudFront-Signature` (gelten 24 h, nur für Heatmap-Kacheln). Der Strava-Login selbst verlässt den
+  Browser nicht. Die Erweiterung lädt beim Browserstart und stündlich die Heatmap-Seite im Hintergrund,
+  damit Strava frische Cookies ausstellt; ein Klick aufs Symbol erneuert sofort.
+- **Installation** (Edge/Chrome am Desktop):
+  1. `edge://extensions` (bzw. `chrome://extensions`) öffnen → **Entwicklermodus** einschalten
+  2. **Entpackte Erweiterung laden** → Ordner `strava-heatmap-extension` wählen
+  3. Im selben Browser bei Strava eingeloggt sein, WeatherRoute-Seite neu laden
+- **Erlaubte Seiten**: `manifest.json` → `content_scripts.matches` (Render-URL, `localhost:5173`,
+  `localhost:8000`/`127.0.0.1:8000`). Neue Domain → dort eintragen und Erweiterung neu laden. Keine
+  Platzhalter wie `*.onrender.com` verwenden, sonst gehen die Cookies an fremde Seiten.
+- **Handy**: Chrome (Android) und Safari (iOS) unterstützen solche Erweiterungen nicht; dort erscheint
+  die Ebene nicht.
+- **Farbe ändern**: `black=`/`white=` in `_colorize_heat` (wenig/viel Verkehr) und den Cache-Parameter
+  `?c=` in `STRAVA_TILES` (`MapLayers.tsx`) mitändern, sonst zeigt der Browser 24 h die alten Kacheln.
+- **Wenn die Ebene leer bleibt**: bei Strava einloggen bzw. Erweiterungs-Symbol klicken, oder Strava hat
+  die Kachel-URL geändert — aktuelle URL im [OSM-Wiki](https://wiki.openstreetmap.org/wiki/Strava),
+  Konstante `_STRAVA_TILE_URL` in `api_app.py`.
+- **Lizenz**: Strava erlaubt die Heatmap nur zum Abzeichnen in OSM; die Ebene ist ausschließlich für den
+  privaten Gebrauch mit dem eigenen Account gedacht. Viele Nutzer über eine Render-IP können für Strava
+  wie Massenabruf aussehen. Selbsttest: `python test_strava_tiles.py`
+
 ### Interaktives Tutorial im Streckenplaner
 
 Der Streckenplaner verfügt über ein optionales, schrittweises Tutorial. Es wird nur gestartet,
@@ -955,6 +989,8 @@ weatherroute/
 │       └── utils/
 │           └── constants.ts            # Konstanten (gesperrte Länder, etc.)
 │
+├── test_strava_tiles.py        # Selbsttest für den Strava-Heatmap-Proxy (Header-Prüfung, Einfärbung)
+├── strava-heatmap-extension/   # Browser-Erweiterung: gibt WeatherRoute-Seiten deine Strava-Heatmap-Cookies
 ├── requirements.txt            # Python-Abhängigkeiten
 ├── Dockerfile                  # Multi-Stage Docker Build
 ├── render.yaml                 # Render.com Deployment-Konfiguration
@@ -984,6 +1020,8 @@ weatherroute/
 | `POST` | `/api/route-planner/jobs` | Streckenplaner: Route + Wetteranalyse starten |
 | `POST` | `/api/saved-routes/export` | Fertigen Job zu einem Blob bündeln (optional inkl. POIs), den das Frontend in IndexedDB speichert — siehe [Gespeicherte Routen: Speicherort](#gespeicherte-routen-speicherort) |
 | `POST` | `/api/saved-routes/restore` | Gespeicherten Blob (inkl. POIs) zu einem neuen In-Memory-Job rehydrieren und Wetterprognose aktualisieren |
+| `GET` | `/api/tiles/oepnv/{z}/{x}/{y}.png` | ÖPNVKarte-Kacheln, same-origin weitergereicht (fehlende CORS-Header) |
+| `GET` | `/api/tiles/strava/{z}/{x}/{y}.png` | Strava-Heatmap-Kachel mit den Cookies des Nutzers (Header `X-Strava-Cookie`) holen und einfärben; zustandslos, speichert nichts |
 
 ---
 

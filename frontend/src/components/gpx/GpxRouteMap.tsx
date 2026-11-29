@@ -45,6 +45,8 @@ import {
   simplifyPoints,
   TopoOverlayLayer,
   TransitOverlayLayer,
+  StravaHeatmapOverlayLayer,
+  stravaTransformRequest,
   useMapOverlays,
   usePoiOverlay,
   WindExposureLayer,
@@ -1653,6 +1655,7 @@ export function GpxRouteMap({
       <MapView
         theme={isDark ? "dark" : "light"}
         styles={baseLayerStyles(baseLayer)}
+        transformRequest={stravaTransformRequest}
         center={initCenter}
         zoom={8}
         className="h-[500px] w-full rounded-lg lg:h-[600px]"
@@ -1669,6 +1672,9 @@ export function GpxRouteMap({
         )}
         {mapOverlays.state.transit.enabled && (
           <TransitOverlayLayer opacity={mapOverlays.state.transit.opacity} />
+        )}
+        {mapOverlays.state.strava.enabled && (
+          <StravaHeatmapOverlayLayer opacity={mapOverlays.state.strava.opacity} />
         )}
         {radar.enabled && radar.tileUrl && <RainRadarLayer tileUrl={radar.tileUrl} opacity={radar.opacity} />}
         {overlays.forest && windShelter && <ForestLayer data={windShelter.forest} />}
