@@ -12,9 +12,9 @@
     "semantic_hash": "74b9b3f50958393109ad3283e23aa872"
   },
   "api_app.py": {
-    "mtime": 1795912053.3789823,
-    "seen": 1795912207.952888,
-    "ast_hash": "758575617fe4cf3b63259965771fb110",
+    "mtime": 1795983939.7422822,
+    "seen": 1795983965.3731492,
+    "ast_hash": "a3da0f6f06fa48570a06ecf12e14c6da",
     "semantic_hash": ""
   },
   "data/city_ids_by_country.json": {
@@ -26,7 +26,7 @@
   "data/european_city_climate_normals.json": {
     "mtime": 1788699870.354902,
     "seen": 1795977998.4118319,
-    "ast_hash": "5ad1aeed80c497056330a8206c883001",
+    "ast_hash": "",
     "semantic_hash": ""
   },
   "data/german_city_names.json": {
@@ -108,9 +108,9 @@
     "semantic_hash": "baac7d8cd2475b2d9f418642406a76af"
   },
   "frontend/src/components/gpx/GpxRouteMap.tsx": {
-    "mtime": 1795912053.394003,
-    "seen": 1795912207.952888,
-    "ast_hash": "39f5feb9686eea0b1b44da2709cee5cd",
+    "mtime": 1795983939.7542822,
+    "seen": 1795983965.3751519,
+    "ast_hash": "dbf94246879224daa1d760b8e5a17a6e",
     "semantic_hash": ""
   },
   "frontend/src/components/gpx/GpxTemperatureChart.tsx": {
@@ -192,9 +192,9 @@
     "semantic_hash": "9a3068dac77db6ee732aaa7ff48824ae"
   },
   "frontend/src/components/planner/MapLayers.tsx": {
-    "mtime": 1795977394.7365434,
-    "seen": 1795977501.2645843,
-    "ast_hash": "74968247e14652e29d3fdad61313c942",
+    "mtime": 1795983939.7572837,
+    "seen": 1795983965.377149,
+    "ast_hash": "c8ec1581a9b8b42fe4b6f8bf2ef492c7",
     "semantic_hash": ""
   },
   "frontend/src/components/planner/PlannerPage.tsx": {
@@ -216,9 +216,9 @@
     "semantic_hash": "03b801df9c22a29403f388536da39b04"
   },
   "frontend/src/components/planner/RoutePlannerPage.tsx": {
-    "mtime": 1795912053.3869877,
-    "seen": 1795912207.952888,
-    "ast_hash": "010720a3534bef5485de721bc6e9a0f8",
+    "mtime": 1795983939.758282,
+    "seen": 1795983965.377149,
+    "ast_hash": "1b5ec9c70bd16782c64e90e80b2c2954",
     "semantic_hash": ""
   },
   "frontend/src/components/planner/RoutePlannerTour.tsx": {
@@ -480,9 +480,9 @@
     "semantic_hash": "e93d7cc7d7bc0bb6931ba005effa85d9"
   },
   "frontend/src/i18n/translations.ts": {
-    "mtime": 1795977357.449849,
-    "seen": 1795977501.2785769,
-    "ast_hash": "12a105434fad38ef982f0b8b0f8ffae9",
+    "mtime": 1795978132.2388215,
+    "seen": 1795978674.497181,
+    "ast_hash": "63d994d52132c438bdea0c6b945c1d2f",
     "semantic_hash": ""
   },
   "frontend/src/i18n/useT.ts": {
@@ -756,9 +756,9 @@
     "semantic_hash": ""
   },
   "test_strava_tiles.py": {
-    "mtime": 1795912076.4267242,
-    "seen": 1795912207.952888,
-    "ast_hash": "4329161a6af9df23f03f5a7a61fe4e66",
+    "mtime": 1795983939.7829885,
+    "seen": 1795983965.3871489,
+    "ast_hash": "7326aabb6729d753cd5a97f3d550905d",
     "semantic_hash": ""
   },
   "AGENTS.md": {

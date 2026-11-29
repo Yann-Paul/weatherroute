@@ -18,7 +18,6 @@ from pathlib import Path
 import concurrent.futures
 import difflib
 import hashlib
-import io
 import math
 import time
 import xml.etree.ElementTree as ET
@@ -31,7 +30,6 @@ from typing import Any, List, Optional
 
 import numpy as np
 import requests
-from PIL import Image, ImageOps
 
 from module import (
     find_optimal_route,
@@ -1624,15 +1622,14 @@ def route_planner_pois(data: MapPoisRequest):
 # memomaps' ÖPNVKarte tiles don't send Access-Control-Allow-Origin, so
 # MapLibre GL (which loads raster tiles as CORS-mode WebGL textures) can't
 # use them directly cross-origin — proxy them same-origin through our API.
-_OEPNV_TILE_HOSTS = ("a.tile.memomaps.de", "b.tile.memomaps.de", "c.tile.memomaps.de")
+# (The a./b./c. subdomains lost their TLS certificate in 2026-11; only the bare host works.)
 
 
 @app.get("/api/tiles/oepnv/{z}/{x}/{y}.png")
 def oepnv_tile(z: int, x: int, y: int):
-    host = _OEPNV_TILE_HOSTS[(x + y) % len(_OEPNV_TILE_HOSTS)]
     try:
         resp = requests.get(
-            f"https://{host}/tilegen/{z}/{x}/{y}.png",
+            f"https://tile.memomaps.de/tilegen/{z}/{x}/{y}.png",
             headers={"User-Agent": "WeatherRoute/1.0"},
             timeout=10,
         )
@@ -1647,27 +1644,17 @@ def oepnv_tile(z: int, x: int, y: int):
 
 
 # Strava global heatmap, personal use only: every viewer brings their own
-# Strava login. The browser extension in strava-heatmap-extension/ hands the
-# viewer's heatmap cookies to the page, the map sends them along as
-# X-Strava-Cookie (MapLayers.tsx stravaTransformRequest), and this proxy
-# forwards them to Strava -- stateless, nothing is stored or logged -- and tints
-# the grayscale tile. Strava permits heatmap use for tracing into OSM only;
-# anything beyond personal use needs a Strava Metro license.
+# Strava login. The page (MapLayers.tsx StravaCookieBox or the extension in
+# strava-heatmap-extension/) holds the viewer's heatmap cookies, the map's
+# strava:// protocol sends them along as X-Strava-Cookie, and this proxy
+# forwards them to Strava -- stateless, nothing is stored or logged. It passes the
+# grayscale tile through untouched: the browser tints it (MapLayers.tsx), because
+# recoloring here cost ~6 ms CPU per tile, which on Render's 0.1-CPU free
+# instance made every zoom wait. Strava permits heatmap use for tracing into OSM
+# only; anything beyond personal use needs a Strava Metro license.
 # ponytail: Strava changes this URL every year or so; the current one is on
 # wiki.openstreetmap.org/wiki/Strava. Activity "ride" = all bike types.
 _STRAVA_TILE_URL = "https://content-a.strava.com/identified/globalheat/ride/grayscale/{z}/{x}/{y}.png?v=20"
-
-
-def _colorize_heat(png: bytes) -> bytes:
-    """Tint Strava's grayscale heat tile (opaque L, black = no activity)
-    dark->bright red so it reads on light and dark base maps alike; intensity drives
-    both color and transparency. sqrt lifts the many faint paths (median ~40/255)."""
-    heat = Image.open(io.BytesIO(png)).convert("L").point(lambda v: round(255 * (v / 255) ** 0.5))
-    out = ImageOps.colorize(heat, black="#c40000", white="#ff3b3b").convert("RGBA")
-    out.putalpha(heat)
-    buf = io.BytesIO()
-    out.save(buf, "PNG")
-    return buf.getvalue()
 
 
 @app.get("/api/tiles/strava/{z}/{x}/{y}.png")
@@ -1690,7 +1677,7 @@ def strava_tile(z: int, x: int, y: int, request: Request):
     if not resp.ok:
         raise HTTPException(404 if resp.status_code == 404 else 502, "Strava-Kachel nicht verfügbar")
     return Response(
-        content=_colorize_heat(resp.content),
+        content=resp.content,
         media_type="image/png",
         headers={"Cache-Control": "private, max-age=86400"},
     )

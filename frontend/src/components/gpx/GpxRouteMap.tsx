@@ -46,7 +46,6 @@ import {
   TopoOverlayLayer,
   TransitOverlayLayer,
   StravaHeatmapOverlayLayer,
-  stravaTransformRequest,
   useMapOverlays,
   usePoiOverlay,
   WindExposureLayer,
@@ -1655,7 +1654,6 @@ export function GpxRouteMap({
       <MapView
         theme={isDark ? "dark" : "light"}
         styles={baseLayerStyles(baseLayer)}
-        transformRequest={stravaTransformRequest}
         center={initCenter}
         zoom={8}
         className="h-[500px] w-full rounded-lg lg:h-[600px]"

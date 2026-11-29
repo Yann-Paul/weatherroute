@@ -125,10 +125,9 @@ const TRANSIT_STYLE: maplibregl.StyleSpecification = {
 
 export const TRANSIT_STYLES = { light: TRANSIT_STYLE, dark: TRANSIT_STYLE };
 
-// Strava heatmap with each viewer's own Strava login (strava-heatmap-extension/),
-// proxied by api_app.py: /api/tiles/strava/... (see stravaTransformRequest).
-// ?c= busts the 24 h browser tile cache: bump it when api_app._colorize_heat's colors change.
-const STRAVA_TILES = ["/api/tiles/strava/{z}/{x}/{y}.png?c=red"];
+// Strava heatmap with each viewer's own Strava login, via the strava:// protocol
+// registered below (proxied by api_app.py: /api/tiles/strava/...).
+const STRAVA_TILES = ["strava://{z}/{x}/{y}"];
 const STRAVA_ATTRIBUTION = '© <a href="https://www.strava.com/maps/global-heatmap">Strava</a>';
 
 export type BaseLayer = "standard" | "topo" | "cycling" | "roads" | "transit";
@@ -252,14 +251,36 @@ const STRAVA_FROM_LINK = (() => {
 // Touch-only devices: no DevTools, so StravaCookieBox shows the phone guide.
 const IS_PHONE = window.matchMedia("(pointer: coarse)").matches;
 
-/** Map `transformRequest`: attaches the viewer's Strava cookies to Strava tile
- * requests — only same-origin ones to api_app.py's proxy, never to third parties. */
-export function stravaTransformRequest(url: string) {
-  const u = new URL(url, window.location.href);
-  if (u.origin !== window.location.origin || !u.pathname.startsWith("/api/tiles/strava/")) return undefined;
+// sqrt lifts the many faint paths (Strava's median intensity is ~40/255).
+const HEAT_LUT = Array.from({ length: 256 }, (_, v) => Math.round(255 * Math.sqrt(v / 255)));
+
+/** strava://z/x/y: fetches the grayscale tile from our own proxy (with the
+ * viewer's cookies, never sent anywhere else) and tints it here, dark->bright red
+ * (#c40000->#ff3b3b) with intensity as alpha, so it reads on light and dark maps.
+ * Tinting in the browser (~1 ms) instead of on the server keeps Render's
+ * 0.1-CPU free instance from throttling every zoom. */
+maplibregl.addProtocol("strava", async ({ url }, abortController) => {
   const cookie = readStravaCookie();
-  return cookie ? { url, headers: { "X-Strava-Cookie": cookie } } : undefined;
-}
+  const resp = await fetch(`/api/tiles/strava/${url.slice("strava://".length)}.png`, {
+    headers: cookie ? { "X-Strava-Cookie": cookie } : {},
+    signal: abortController.signal,
+  });
+  if (!resp.ok) throw new Error(`Strava tile ${resp.status}`);
+  const gray = await createImageBitmap(await resp.blob());
+  const ctx = new OffscreenCanvas(gray.width, gray.height).getContext("2d")!;
+  ctx.drawImage(gray, 0, 0);
+  const img = ctx.getImageData(0, 0, gray.width, gray.height);
+  const p = img.data;
+  for (let i = 0; i < p.length; i += 4) {
+    const h = HEAT_LUT[p[i]];
+    const lift = Math.round((59 * h) / 255);
+    p[i] = 196 + lift;
+    p[i + 1] = lift;
+    p[i + 2] = lift;
+    p[i + 3] = h;
+  }
+  return { data: await createImageBitmap(img) };
+});
 
 /** The viewer's stored Strava cookies; updates when they are pasted or renewed. */
 function useStravaCookie() {

@@ -112,7 +112,6 @@ import {
   TopoOverlayLayer,
   TransitOverlayLayer,
   StravaHeatmapOverlayLayer,
-  stravaTransformRequest,
   useMapOverlays,
   usePoiOverlay,
   WindExposureLayer,
@@ -334,7 +333,6 @@ function RouteMapView({
       zoom={6}
       className="h-full w-full"
       styles={baseLayerStyles(baseLayer)}
-      transformRequest={stravaTransformRequest}
     >
       <ClickCapture onMapClick={onMapClick} />
       <FitOnce coordinates={points.map((p) => [p.lon, p.lat])} />
