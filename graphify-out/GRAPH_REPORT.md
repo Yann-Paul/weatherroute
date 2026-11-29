@@ -6,59 +6,62 @@
 - Unclassified: 12 file(s) not represented in the graph (top: (none) 6, .bat 3, .gexf 1)
 
 ## Summary
-- 1428 nodes · 2412 edges · 93 communities (71 shown, 22 thin omitted)
+- 1420 nodes · 2404 edges · 98 communities (73 shown, 25 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 42 edges (avg confidence: 0.84)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3994ade3`
+- Built from commit: `f9c8c42b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - map.tsx
-- Streckenplaner
+- RainRadar.tsx
 - GpxWizardPage.tsx
-- find_destination_cities
+- savedRoutesDb.ts
 - submit_route_planner_job
 - MapLayers.tsx
 - types.ts
 - ForecastMap.tsx
-- react-router
+- lucide-react
 - App.tsx
 - themeStore.ts
 - package.json
 - RoutePlannerPage
 - _overpass_query
 - run_calculation
-- ref_api_types
+- ref_i18n_uset
 - dependencies
 - ref_lib_utils
 - client.ts
 - WizardPage.tsx
 - module.py
-- lucide-react
+- GpxResultsPage.tsx
 - compilerOptions
 - RoutePlannerPage.tsx
-- ref_i18n_uset
+- ResultsPage.tsx
 - _build_forecast
 - GpxRouteMap.tsx
-- savedRoutesDb.ts
+- request
 - run_gpx_analysis
 - compilerOptions
-- RainRadar.tsx
+- GpxPage.tsx
 - StravaCookieBox
 - submit_gpx_job
-- vite.config.ts
+- GpxMiniTempChart
 - devDependencies
-- GpxPage.tsx
-- button.tsx
+- GpxPage
+- alert.tsx
 - tooltip.tsx
 - geocode_and_register_city
 - GpxTemperatureChart.tsx
 - api_app.py
 - GpxElevationChart.tsx
 - RoadProfile.tsx
+- GpxRouteEditor.tsx
+- ref_components_ui_map
+- maplibre-gl
 - GpxResultsPage
 - react
 - ResultsPage
@@ -68,14 +71,17 @@
 - command.tsx
 - table.tsx
 - constants.ts
-- alert.tsx
+- utils.ts
 - select.tsx
+- label.tsx
+- slider.tsx
 - Client-Seitiger Fallback für Open-Meteo
 - RouteSplitControl
-- card.tsx
+- switch.tsx
 - routeSegments.ts
 - WeatherGrid.tsx
 - _prepare_forecast_points
+- GpxBoundsTracker
 - manifest.json
 - scripts
 - StepIndicator.tsx
@@ -90,7 +96,6 @@
 - usePoiOverlay
 - useMapOverlays
 - PlannerPage
-- popover.tsx
 - beam_search_route
 - countries.ts
 - gpxParser.ts
@@ -118,20 +123,20 @@
 6. `run_calculation()` - 19 edges
 7. `run_direct_osrm_job()` - 19 edges
 8. `ForecastMap()` - 19 edges
-9. `compilerOptions` - 18 edges
-10. `get_interpolated_weather()` - 18 edges
+9. `get_interpolated_weather()` - 18 edges
+10. `compilerOptions` - 18 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `run_gpx_analysis()` --uses--> `OpenMeteoUnreachableError`  [INFERRED]
   api_app.py → module.py
-- `saveRoute()` --references--> `POST /api/saved-routes/export`  [EXTRACTED]
-  frontend/src/api/client.ts → README.md
+- `GPX Route Example Screenshot (Weather Tooltip + Elevation Profile)` --conceptually_related_to--> `RoutePlannerPage()`  [INFERRED]
+  frontend/src/pictures/gpx_beispiel.png → frontend/src/components/planner/RoutePlannerPage.tsx
 - `restoreSavedRoute()` --references--> `POST /api/saved-routes/restore`  [EXTRACTED]
+  frontend/src/api/client.ts → README.md
+- `saveRoute()` --references--> `POST /api/saved-routes/export`  [EXTRACTED]
   frontend/src/api/client.ts → README.md
 - `fetchForecastViaBrowser()` --references--> `POST /api/forecast/parse`  [EXTRACTED]
   frontend/src/api/client.ts → README.md
-- `Client-Seitiger Fallback für Open-Meteo` --rationale_for--> `fetchForecastViaBrowser()`  [EXTRACTED]
-  README.md → frontend/src/api/client.ts
 
 ## Import Cycles
 - None detected.
@@ -141,23 +146,23 @@
 - **Beam-Search Scoring Pipeline** — backend_module_beam_search_route, backend_module_score_candidate, readme_direction_penalty_concept, readme_continuity_penalty_concept [INFERRED 0.85]
 - **Ziel-Finden Two-Phase Pipeline** — backend_module_find_destination_cities, backend_module_beam_search_route, backend_module_hierarchical_waypoint_route, backend_module_optimized_travel_planner [INFERRED 0.85]
 
-## Communities (93 total, 22 thin omitted)
+## Communities (98 total, 25 thin omitted)
 
 ### Community 0 - "map.tsx"
 Cohesion: 0.06
 Nodes (38): CompassButton(), CONTENT_LAYER_PREFIXES, defaultStyles, getDocumentTheme(), getSystemTheme(), getViewport(), Map, MapClusterLayer() (+30 more)
 
-### Community 1 - "Streckenplaner"
-Cohesion: 0.07
-Nodes (35): POST /api/route-planner/jobs, POST /api/route-planner/pois, POST /api/route-planner/preview, POST /api/route-planner/wind-shelter, BRouter Docker Compose Service, BRouter, CyclOSM, Wald-Overlay (+27 more)
+### Community 1 - "RainRadar.tsx"
+Cohesion: 0.05
+Nodes (40): POST /api/route-planner/jobs, POST /api/route-planner/pois, POST /api/route-planner/preview, POST /api/route-planner/wind-shelter, BRouter Docker Compose Service, RainViewerData, RainViewerFrame, useRainRadar() (+32 more)
 
 ### Community 2 - "GpxWizardPage.tsx"
-Cohesion: 0.10
-Nodes (31): buildDayConfigs(), DayConfig, DEFAULT_DAY_CONFIG, derivedParam(), editParam(), isParamDerived(), numDaysFor(), Param (+23 more)
+Cohesion: 0.09
+Nodes (32): buildDayConfigs(), DayConfig, DEFAULT_DAY_CONFIG, derivedParam(), editParam(), isParamDerived(), numDaysFor(), Param (+24 more)
 
-### Community 3 - "find_destination_cities"
-Cohesion: 0.11
-Nodes (24): _find_waypoint_cities, _score_waypoint_combo, beam_search_route, find_destination_cities, get_interpolated_weather, hierarchical_waypoint_route, optimized_travel_planner, score_candidate (+16 more)
+### Community 3 - "savedRoutesDb.ts"
+Cohesion: 0.06
+Nodes (33): POST /api/saved-routes/export, POST /api/saved-routes/restore, _find_waypoint_cities, _score_waypoint_combo, beam_search_route, find_destination_cities, get_interpolated_weather, hierarchical_waypoint_route (+25 more)
 
 ### Community 4 - "submit_route_planner_job"
 Cohesion: 0.22
@@ -169,18 +174,18 @@ Nodes (30): BASE_STYLES, BaseLayer, CYCLING_STYLE, CYCLING_STYLES, CYCLOSM_TILES
 
 ### Community 6 - "types.ts"
 Cohesion: 0.06
-Nodes (36): CityEntry, CLIENT_FALLBACK_NEEDED, Connection, DestinationCity, DestinationRoute, DestinationRouteCity, DestinationRouteSegment, ElevationCityData (+28 more)
+Nodes (35): CityEntry, CLIENT_FALLBACK_NEEDED, Connection, CountrySearchResult, DestinationCity, DestinationRoute, DestinationRouteCity, DestinationRouteSegment (+27 more)
 
 ### Community 7 - "ForecastMap.tsx"
-Cohesion: 0.11
-Nodes (33): climateInterp(), climateInterpTemp(), ClimateMarkers(), ClimateMarkersProps, ClimatePoint, climateWdirAt(), compassDir16(), eleAtKm() (+25 more)
+Cohesion: 0.10
+Nodes (34): climateInterp(), climateInterpTemp(), ClimateMarkers(), ClimateMarkersProps, ClimatePoint, climateWdirAt(), compassDir16(), eleAtKm() (+26 more)
 
-### Community 8 - "react-router"
-Cohesion: 0.25
-Nodes (4): NewHereBannerProps, TopBar(), react-router, ref_stores_themestore
+### Community 8 - "lucide-react"
+Cohesion: 0.29
+Nodes (4): NewHereBannerProps, TopBar(), lucide-react, react-router
 
 ### Community 9 - "App.tsx"
-Cohesion: 0.06
+Cohesion: 0.08
 Nodes (23): React + TypeScript + Vite Template, App(), DestinationResultsPage, GpxPage, GpxResultsPage, GpxWizardPage, ProgressPage, ResultsPage (+15 more)
 
 ### Community 10 - "themeStore.ts"
@@ -189,11 +194,11 @@ Nodes (25): applyLangToDocument(), LangState, useLangStore, de, en, Lang, Transl
 
 ### Community 11 - "package.json"
 Cohesion: 0.08
-Nodes (23): name, private, type, version, clsx, @dnd-kit/core, @dnd-kit/sortable, @dnd-kit/utilities (+15 more)
+Nodes (28): name, private, type, version, TILE_HOST_PATTERN, TILE_HOSTS, @dnd-kit/core, @dnd-kit/sortable (+20 more)
 
 ### Community 12 - "RoutePlannerPage"
-Cohesion: 0.10
-Nodes (8): RoutePlannerPage(), buildConfigs(), computeSignature(), handleFinalize(), handleRefreshWeather(), pollWeatherJob(), submitWeatherJob(), GPX Route Example Screenshot (Weather Tooltip + Elevation Profile)
+Cohesion: 0.08
+Nodes (12): bestInsertIndex(), RoutePlannerPage(), buildConfigs(), computeSignature(), handleConfirmPending(), handleFinalize(), handleRefreshWeather(), pollWeatherJob() (+4 more)
 
 ### Community 13 - "_overpass_query"
 Cohesion: 0.40
@@ -203,21 +208,21 @@ Nodes (5): _fetch_overpass_mirror(), _overpass_query(), _cache_result(), _launch
 Cohesion: 0.08
 Nodes (28): _fmt_elev(), _friendly_error(), Normalized score (0=good, 1=bad) to hex color., Background thread: consumes (seg_idx, chunk) tuples from seg_queue, samples…, Format elevation data dict into the JSON result shape., Find destination cities + beam-search routes, then OSRM + elevation + forecast., Direct OSRM route: connect cities A→B→C in input order, no graph algorithm., Register pending nominatim cities in the background thread with progress… (+20 more)
 
-### Community 15 - "ref_api_types"
-Cohesion: 0.11
-Nodes (23): AdvancedPanel(), CityCombobox(), CityComboboxProps, CityList(), ConnectionList(), CountryCombobox(), CountryComboboxProps, SavedRoutesList() (+15 more)
+### Community 15 - "ref_i18n_uset"
+Cohesion: 0.13
+Nodes (21): AdvancedPanel(), CityCombobox(), CityComboboxProps, CityList(), ConnectionList(), CountryCombobox(), CountryComboboxProps, SavedRoutesList() (+13 more)
 
 ### Community 16 - "dependencies"
 Cohesion: 0.07
 Nodes (28): dependencies, class-variance-authority, clsx, cmdk, @dnd-kit/core, @dnd-kit/sortable, @dnd-kit/utilities, jszip (+20 more)
 
 ### Community 17 - "ref_lib_utils"
-Cohesion: 0.07
-Nodes (17): NumberTickerProps, ShimmerButton, ShimmerButtonProps, Checkbox, Input, NumericInput, NumericInputProps, Progress (+9 more)
+Cohesion: 0.06
+Nodes (21): NumberTickerProps, ShimmerButton, ShimmerButtonProps, Card, CardContent, CardDescription, CardFooter, CardHeader (+13 more)
 
 ### Community 18 - "client.ts"
-Cohesion: 0.07
-Nodes (38): fetchRoadInfo(), fetchWindShelter(), getDestinationResults(), getGpxModelForecast(), getGpxResults(), getJobResults(), getJobStatus(), getModelForecast() (+30 more)
+Cohesion: 0.08
+Nodes (22): CitySearchResult, DestinationFinderFormData, DestinationJobResults, ForecastPointData, GeocodeResult, GpxDayConfig, GpxForecastUpdate, GpxJobResults (+14 more)
 
 ### Community 19 - "WizardPage.tsx"
 Cohesion: 0.08
@@ -227,9 +232,9 @@ Nodes (8): DEST_STEPS, Step, WIZARD_STEPS, ref_components_planner_citycombobox, 
 Cohesion: 0.04
 Nodes (79): collections, datetime, heapq, itertools, json, math, assemble_elevation_profile(), build_combined_elevation_profile() (+71 more)
 
-### Community 21 - "lucide-react"
-Cohesion: 0.11
-Nodes (16): GpxModelBadges(), MODELS, Props, ModelOverride, RoadHighlight, GpxWeatherTable(), Mode, RouteSplitControlProps (+8 more)
+### Community 21 - "GpxResultsPage.tsx"
+Cohesion: 0.13
+Nodes (11): GpxModelBadges(), MODELS, Props, ModelOverride, RoadHighlight, GpxWeatherTable(), ref_components_planner_roadprofile, ref_components_planner_routesplitcontrol (+3 more)
 
 ### Community 22 - "compilerOptions"
 Cohesion: 0.08
@@ -237,10 +242,10 @@ Nodes (23): compilerOptions, allowImportingTsExtensions, baseUrl, erasableSyntax
 
 ### Community 23 - "RoutePlannerPage.tsx"
 Cohesion: 0.07
-Nodes (21): bestInsertIndex(), ControlsPanel(), GERMANY_CENTER, Profile, PROFILES, ProfileTab, RoadHighlight, handleConfirmPending() (+13 more)
+Nodes (21): ControlsPanel(), GERMANY_CENTER, Profile, PROFILES, ProfileTab, RoadHighlight, WaypointOrderPanel(), WeatherStatus (+13 more)
 
-### Community 24 - "ref_i18n_uset"
-Cohesion: 0.16
+### Community 24 - "ResultsPage.tsx"
+Cohesion: 0.15
 Nodes (17): ElevationChart(), ElevationSegment(), onMouseMove(), getForecastEndKm(), interpForecastByKey(), interpTempAtKm(), SegmentProps, ModelBadges() (+9 more)
 
 ### Community 25 - "_build_forecast"
@@ -248,12 +253,12 @@ Cohesion: 0.12
 Nodes (21): _build_forecast(), _finish_forecast_result(), gpx_forecast_by_model(), job_forecast_by_model(), Assemble the final forecast payload from prepared ctx + fetched/parsed per-…, Build forecast_data from elevation data. Also used when restoring saved routes.…, Background thread: expose saved result immediately (preview), then refresh…, run_restore_job() (+13 more)
 
 ### Community 26 - "GpxRouteMap.tsx"
-Cohesion: 0.07
-Nodes (32): EDIT_PROFILES, EditProfile, EMPTY_EDIT_SELECTION, GpxEditMapElements(), GpxEditPanel(), GpxEditSelection, gpxEditStep, findNearestTrackIdx() (+24 more)
+Cohesion: 0.17
+Nodes (12): findNearestTrackIdx(), geoBearing(), GpxMarkers(), GpxRouteMap(), handleEditMapClick(), haversineDist(), RoadHighlight, showAtStride() (+4 more)
 
-### Community 27 - "savedRoutesDb.ts"
-Cohesion: 0.15
-Nodes (9): POST /api/saved-routes/export, POST /api/saved-routes/restore, restoreSavedRoute(), saveRoute(), CachedJobKind, CachedJobResult, Gespeicherte Routen: Speicherort (IndexedDB statt Server), ref_lib_idb (+1 more)
+### Community 27 - "request"
+Cohesion: 0.12
+Nodes (17): fetchRoadInfo(), fetchWindShelter(), getDestinationResults(), getGpxModelForecast(), getGpxResults(), getJobResults(), getJobStatus(), getModelForecast() (+9 more)
 
 ### Community 28 - "run_gpx_analysis"
 Cohesion: 0.08
@@ -263,9 +268,9 @@ Nodes (28): _auto_start_day_direct(), _score_start(), _elev_api(), find_nearest_
 Cohesion: 0.10
 Nodes (19): compilerOptions, allowImportingTsExtensions, erasableSyntaxOnly, lib, module, moduleDetection, moduleResolution, noEmit (+11 more)
 
-### Community 30 - "RainRadar.tsx"
-Cohesion: 0.22
-Nodes (6): RainViewerData, RainViewerFrame, useRainRadar(), useRainViewerFrames(), ref_components_ui_slider, ref_components_ui_switch
+### Community 30 - "GpxPage.tsx"
+Cohesion: 0.25
+Nodes (9): DayConfig, DEFAULT, GlobalConfigPanel(), isParamDerived(), Param, paramDisplay(), PerDayTable(), ref_components_layout_newherebanner (+1 more)
 
 ### Community 31 - "StravaCookieBox"
 Cohesion: 0.22
@@ -275,21 +280,21 @@ Nodes (9): parseStravaCookies(), readStravaCookie(), saveStravaCookie(), StravaC
 Cohesion: 0.50
 Nodes (4): parse_gpx(), Parse GPX XML, return list of (lat, lon) tuples., submit_gpx_job(), UploadFile
 
-### Community 33 - "vite.config.ts"
-Cohesion: 0.25
-Nodes (7): TILE_HOST_PATTERN, TILE_HOSTS, ref_path, @tailwindcss/vite, vite, vite-plugin-pwa, @vitejs/plugin-react
+### Community 33 - "GpxMiniTempChart"
+Cohesion: 0.29
+Nodes (9): gpxArrivalTime(), GpxMiniElevChart(), onChartMouseMove(), GpxMiniTempChart(), onChartMouseMove(), interpNightMs(), interpTempForGpx(), interpTempForGpxAtTime() (+1 more)
 
 ### Community 34 - "devDependencies"
 Cohesion: 0.12
 Nodes (16): devDependencies, eslint, @eslint/js, eslint-plugin-react-hooks, eslint-plugin-react-refresh, globals, tailwindcss, @tailwindcss/vite (+8 more)
 
-### Community 35 - "GpxPage.tsx"
-Cohesion: 0.13
-Nodes (23): buildDayConfigs(), DayConfig, DEFAULT, derivedParam(), editParam(), GlobalConfigPanel(), GpxPage(), handleDayParam() (+15 more)
+### Community 35 - "GpxPage"
+Cohesion: 0.22
+Nodes (13): buildDayConfigs(), derivedParam(), editParam(), GpxPage(), handleDayParam(), handleDrop(), handleFileChange(), handleFileSelected() (+5 more)
 
-### Community 36 - "button.tsx"
-Cohesion: 0.18
-Nodes (11): Badge(), BadgeProps, badgeVariants, Button, ButtonProps, buttonVariants, Label, labelVariants (+3 more)
+### Community 36 - "alert.tsx"
+Cohesion: 0.16
+Nodes (12): Alert, AlertDescription, AlertTitle, alertVariants, Badge(), BadgeProps, badgeVariants, Button (+4 more)
 
 ### Community 38 - "geocode_and_register_city"
 Cohesion: 0.17
@@ -304,28 +309,40 @@ Cohesion: 0.04
 Nodes (81): _around_polyline(), CityEntry, Connection, DestinationDetailRequest, DestinationFinderSubmission, export_saved_route(), forecast_parse(), forecast_parse_gpx_stops() (+73 more)
 
 ### Community 41 - "GpxElevationChart.tsx"
-Cohesion: 0.26
-Nodes (8): DayChart(), handleMouseMove(), getCssColors(), gpxArrivalTime(), GpxElevationChart(), interpTempForGpx(), markerColor(), NightTempChart()
+Cohesion: 0.23
+Nodes (9): DayChart(), handleMouseMove(), getCssColors(), gpxArrivalTime(), GpxElevationChart(), interpTempForGpx(), markerColor(), NightTempChart() (+1 more)
 
 ### Community 42 - "RoadProfile.tsx"
 Cohesion: 0.20
 Nodes (9): aggregateRoadCategories(), buildRoadSegments(), EMPTY_FC, ROAD_COLORS, RoadDimension, RoadHighlightLayer(), RoadProfileBarChart(), SURFACE_COLORS (+1 more)
+
+### Community 43 - "GpxRouteEditor.tsx"
+Cohesion: 0.20
+Nodes (7): EDIT_PROFILES, EditProfile, EMPTY_EDIT_SELECTION, GpxEditMapElements(), GpxEditPanel(), GpxEditSelection, gpxEditStep
+
+### Community 44 - "ref_components_ui_map"
+Cohesion: 0.29
+Nodes (3): LiveCoords, LiveLocationStatus, ref_components_ui_map
+
+### Community 45 - "maplibre-gl"
+Cohesion: 0.40
+Nodes (3): PreviewMap(), PreviewMapProps, maplibre-gl
 
 ### Community 46 - "GpxResultsPage"
 Cohesion: 0.24
 Nodes (5): GpxResultsPage(), handleSelectModel(), runFallback(), hourFracFromIso(), interpolateGpxHourly()
 
 ### Community 47 - "react"
-Cohesion: 0.12
-Nodes (13): LiveCoords, LiveLocationStatus, ErrorCityMap(), ErrorCityMapProps, PreviewMap(), PreviewMapProps, getStepStatus(), ProgressPage() (+5 more)
+Cohesion: 0.15
+Nodes (10): ErrorCityMap(), ErrorCityMapProps, getStepStatus(), ProgressPage(), StepStatus, DestinationResultsPage(), ref_components_ui_alert, ref_components_ui_skeleton (+2 more)
 
 ### Community 48 - "ResultsPage"
 Cohesion: 0.27
 Nodes (9): buildRouteName(), ResultsPage(), fetchResults(), handleSave(), loadFromCacheOrFail(), pollElevation(), pollForecast(), scheduleElevationPoll() (+1 more)
 
 ### Community 49 - "TemperatureChart.tsx"
-Cohesion: 0.36
-Nodes (7): getForecastEndKm(), interpForecastByKey(), interpTempAtKm(), SegmentProps, TemperatureChart(), TempSegment(), onMouseMove()
+Cohesion: 0.31
+Nodes (8): getForecastEndKm(), interpForecastByKey(), interpTempAtKm(), SegmentProps, TemperatureChart(), TempSegment(), onMouseMove(), ref_components_ui_slider
 
 ### Community 50 - "gpxExport.ts"
 Cohesion: 0.33
@@ -347,13 +364,13 @@ Nodes (8): Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, Ta
 Cohesion: 0.22
 Nodes (3): MONTHS, PRESET_BLOCKED_COUNTRIES, WIND_DIRECTIONS
 
-### Community 55 - "alert.tsx"
-Cohesion: 0.50
-Nodes (4): Alert, AlertDescription, AlertTitle, alertVariants
-
 ### Community 56 - "select.tsx"
 Cohesion: 0.25
 Nodes (7): SelectContent, SelectItem, SelectScrollDownButton, SelectScrollUpButton, SelectSeparator, SelectTrigger, @radix-ui/react-select
+
+### Community 57 - "label.tsx"
+Cohesion: 0.67
+Nodes (3): Label, labelVariants, @radix-ui/react-label
 
 ### Community 59 - "Client-Seitiger Fallback für Open-Meteo"
 Cohesion: 0.43
@@ -363,17 +380,13 @@ Nodes (7): POST /api/forecast/parse, POST /api/forecast/parse-gpx-stops, OpenMet
 Cohesion: 0.38
 Nodes (5): pillClass(), RouteSplitControl(), fetchSegmentPois(), handleDownloadSegment(), handleDownloadZip()
 
-### Community 61 - "card.tsx"
-Cohesion: 0.29
-Nodes (6): Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle
-
 ### Community 62 - "routeSegments.ts"
 Cohesion: 0.38
 Nodes (4): buildSegments(), cumulativeKm(), haversineKm(), RouteSegment
 
 ### Community 63 - "WeatherGrid.tsx"
 Cohesion: 0.18
-Nodes (9): EXAMPLE, InfoPanel(), WeatherCell, WeatherCellProps, currentYear, GridRow, WeatherGrid(), ref_components_ui_label (+1 more)
+Nodes (10): EXAMPLE, InfoPanel(), WeatherCell, WeatherCellProps, currentYear, GridRow, WeatherGrid(), ref_components_ui_label (+2 more)
 
 ### Community 64 - "_prepare_forecast_points"
 Cohesion: 0.33
@@ -428,24 +441,24 @@ Cohesion: 0.50
 Nodes (3): NAMES, refresh(), start()
 
 ## Knowledge Gaps
-- **362 isolated node(s):** `name`, `private`, `version`, `type`, `dev` (+357 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 709 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **22 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **362 isolated node(s):** `OPENTOPOMAP_TILES`, `TOPO_STYLE`, `TOPO_STYLES`, `CYCLOSM_TILES`, `CYCLING_STYLE` (+357 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 701 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **25 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `react` to `map.tsx`, `GpxWizardPage.tsx`, `MapLayers.tsx`, `ForecastMap.tsx`, `react-router`, `App.tsx`, `themeStore.ts`, `package.json`, `ref_api_types`, `ref_lib_utils`, `WizardPage.tsx`, `lucide-react`, `RoutePlannerPage.tsx`, `ref_i18n_uset`, `GpxRouteMap.tsx`, `RainRadar.tsx`, `GpxPage.tsx`, `button.tsx`, `tooltip.tsx`, `GpxTemperatureChart.tsx`, `GpxElevationChart.tsx`, `RoadProfile.tsx`, `TemperatureChart.tsx`, `command.tsx`, `table.tsx`, `alert.tsx`, `select.tsx`, `card.tsx`, `WeatherGrid.tsx`, `tabs.tsx`, `popover.tsx`?**
-  _High betweenness centrality (0.144) - this node is a cross-community bridge._
-- **Why does `lucide-react` connect `lucide-react` to `map.tsx`, `GpxWizardPage.tsx`, `MapLayers.tsx`, `ForecastMap.tsx`, `react-router`, `package.json`, `ref_api_types`, `ref_lib_utils`, `WizardPage.tsx`, `RoutePlannerPage.tsx`, `ref_i18n_uset`, `GpxRouteMap.tsx`, `RainRadar.tsx`, `GpxPage.tsx`, `GpxTemperatureChart.tsx`, `GpxElevationChart.tsx`, `RoadProfile.tsx`, `react`, `TemperatureChart.tsx`, `command.tsx`, `select.tsx`, `WeatherGrid.tsx`, `StepIndicator.tsx`?**
-  _High betweenness centrality (0.074) - this node is a cross-community bridge._
-- **Why does `dependencies` connect `dependencies` to `package.json`?**
-  _High betweenness centrality (0.034) - this node is a cross-community bridge._
-- **What connects `name`, `private`, `version` to the rest of the system?**
+- **Why does `react` connect `react` to `map.tsx`, `RainRadar.tsx`, `GpxWizardPage.tsx`, `MapLayers.tsx`, `ForecastMap.tsx`, `lucide-react`, `App.tsx`, `themeStore.ts`, `package.json`, `ref_i18n_uset`, `ref_lib_utils`, `WizardPage.tsx`, `GpxResultsPage.tsx`, `RoutePlannerPage.tsx`, `ResultsPage.tsx`, `GpxRouteMap.tsx`, `GpxPage.tsx`, `alert.tsx`, `tooltip.tsx`, `GpxTemperatureChart.tsx`, `GpxElevationChart.tsx`, `RoadProfile.tsx`, `GpxRouteEditor.tsx`, `ref_components_ui_map`, `maplibre-gl`, `TemperatureChart.tsx`, `command.tsx`, `table.tsx`, `utils.ts`, `select.tsx`, `label.tsx`, `slider.tsx`, `switch.tsx`, `WeatherGrid.tsx`, `tabs.tsx`?**
+  _High betweenness centrality (0.133) - this node is a cross-community bridge._
+- **Why does `lucide-react` connect `lucide-react` to `map.tsx`, `RainRadar.tsx`, `GpxWizardPage.tsx`, `MapLayers.tsx`, `ForecastMap.tsx`, `package.json`, `ref_i18n_uset`, `ref_lib_utils`, `WizardPage.tsx`, `GpxResultsPage.tsx`, `RoutePlannerPage.tsx`, `ResultsPage.tsx`, `GpxRouteMap.tsx`, `GpxPage.tsx`, `GpxTemperatureChart.tsx`, `GpxElevationChart.tsx`, `RoadProfile.tsx`, `GpxRouteEditor.tsx`, `ref_components_ui_map`, `react`, `TemperatureChart.tsx`, `command.tsx`, `select.tsx`, `WeatherGrid.tsx`, `StepIndicator.tsx`?**
+  _High betweenness centrality (0.077) - this node is a cross-community bridge._
+- **What connects `OPENTOPOMAP_TILES`, `TOPO_STYLE`, `TOPO_STYLES` to the rest of the system?**
   _362 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `map.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.05757575757575758 - nodes in this community are weakly interconnected._
-- **Should `Streckenplaner` be split into smaller, more focused modules?**
-  _Cohesion score 0.06722689075630252 - nodes in this community are weakly interconnected._
+- **Should `RainRadar.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.052854122621564484 - nodes in this community are weakly interconnected._
 - **Should `GpxWizardPage.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.0975609756097561 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09407665505226481 - nodes in this community are weakly interconnected._
+- **Should `savedRoutesDb.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.06219512195121951 - nodes in this community are weakly interconnected._

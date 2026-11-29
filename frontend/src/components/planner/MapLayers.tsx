@@ -167,7 +167,10 @@ export const DEFAULT_MAP_OVERLAYS: MapOverlaysState = {
 };
 
 export function useMapOverlays() {
-  const [state, setState] = useState<MapOverlaysState>(DEFAULT_MAP_OVERLAYS);
+  const [state, setState] = useState<MapOverlaysState>(() => ({
+    ...DEFAULT_MAP_OVERLAYS,
+    strava: { ...DEFAULT_MAP_OVERLAYS.strava, enabled: STRAVA_FROM_LINK },
+  }));
 
   function toggle(key: TileOverlayKey) {
     setState((s) => ({ ...s, [key]: { ...s[key], enabled: !s[key].enabled } }));
@@ -205,7 +208,12 @@ function saveStravaCookie(cookie: string) {
  * DevTools' cookie table (name<TAB>value). Everything else, e.g. the login
  * session cookie, is dropped. */
 function parseStravaCookies(text: string): { cookie: string | null; missing: string[] } {
-  const clean = text.replace(/\^/g, ""); // cmd-style cURL escapes with ^
+  let clean = text.replace(/\^/g, ""); // cmd-style cURL escapes with ^
+  try {
+    clean = decodeURIComponent(clean); // a pasted phone link (#strava=…)
+  } catch {
+    // not URL-encoded
+  }
   const pairs = STRAVA_COOKIE_NAMES.map((n) => [n, clean.match(new RegExp(`${n}[=\\s]+([\\w.~%+/=-]+)`))?.[1]]);
   const missing = pairs.filter(([, v]) => !v).map(([n]) => n as string);
   return { cookie: missing.length ? null : pairs.map(([n, v]) => `${n}=${v}`).join("; "), missing };
@@ -223,6 +231,26 @@ function stravaCookieExpiry(cookie: string): Date | null {
     return null;
   }
 }
+
+/** Link that carries the cookies to another device (phones have no DevTools).
+ * They sit in the #fragment, which browsers never send to the server. */
+function stravaPhoneLink(cookie: string) {
+  return `${window.location.origin}${window.location.pathname}#strava=${encodeURIComponent(cookie)}`;
+}
+
+/** Opened via stravaPhoneLink: store the cookies, clear the hash, and switch the
+ * layer on (useMapOverlays). Runs once at import. */
+const STRAVA_FROM_LINK = (() => {
+  const m = window.location.hash.match(/^#strava=(.+)$/);
+  if (!m) return false;
+  history.replaceState(null, "", window.location.pathname + window.location.search);
+  const { cookie } = parseStravaCookies(m[1]);
+  if (cookie) saveStravaCookie(cookie);
+  return cookie !== null;
+})();
+
+// Touch-only devices: no DevTools, so StravaCookieBox shows the phone guide.
+const IS_PHONE = window.matchMedia("(pointer: coarse)").matches;
 
 /** Map `transformRequest`: attaches the viewer's Strava cookies to Strava tile
  * requests — only same-origin ones to api_app.py's proxy, never to third parties. */
@@ -263,6 +291,22 @@ function StravaCookieBox() {
         <button type="button" className="underline hover:text-foreground" onClick={() => setEditing(true)}>
           {s.renew}
         </button>
+        {!IS_PHONE && (
+          <>
+            {" · "}
+            <button
+              type="button"
+              className="underline hover:text-foreground"
+              onClick={() =>
+                navigator.clipboard
+                  .writeText(stravaPhoneLink(cookie))
+                  .then(() => toast.success(s.linkCopied), () => toast.error(s.linkFailed))
+              }
+            >
+              {s.phoneLink}
+            </button>
+          </>
+        )}
       </p>
     );
   }
@@ -282,6 +326,13 @@ function StravaCookieBox() {
   return (
     <div className="ml-6 space-y-1.5 rounded-md bg-muted/60 p-2 text-[11px] leading-snug">
       <p className="font-medium">{expired ? s.expired : s.setupTitle}</p>
+      {IS_PHONE ? (
+        <ol className="list-decimal space-y-0.5 pl-4 text-muted-foreground">
+          <li>{s.phoneStep1}</li>
+          <li>{s.phoneStep2}</li>
+          <li>{s.phoneStep3}</li>
+        </ol>
+      ) : (
       <ol className="list-decimal space-y-0.5 pl-4 text-muted-foreground">
         <li>
           <a href="https://www.strava.com/maps/global-heatmap" target="_blank" rel="noreferrer" className="text-primary underline">
@@ -292,6 +343,7 @@ function StravaCookieBox() {
         <li>{s.step3}</li>
         <li>{s.step4}</li>
       </ol>
+      )}
       <textarea
         rows={2}
         spellCheck={false}

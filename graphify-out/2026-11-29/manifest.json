@@ -26,7 +26,7 @@
   "data/european_city_climate_normals.json": {
     "mtime": 1788699870.354902,
     "seen": 1789669984.296559,
-    "ast_hash": "5ad1aeed80c497056330a8206c883001",
+    "ast_hash": "",
     "semantic_hash": ""
   },
   "data/german_city_names.json": {
@@ -192,9 +192,9 @@
     "semantic_hash": "9a3068dac77db6ee732aaa7ff48824ae"
   },
   "frontend/src/components/planner/MapLayers.tsx": {
-    "mtime": 1795912053.3829894,
-    "seen": 1795912207.952888,
-    "ast_hash": "952c25f1644aab9aec1134a0aae8dd23",
+    "mtime": 1795977394.7365434,
+    "seen": 1795977501.2645843,
+    "ast_hash": "74968247e14652e29d3fdad61313c942",
     "semantic_hash": ""
   },
   "frontend/src/components/planner/PlannerPage.tsx": {
@@ -480,9 +480,9 @@
     "semantic_hash": "e93d7cc7d7bc0bb6931ba005effa85d9"
   },
   "frontend/src/i18n/translations.ts": {
-    "mtime": 1795912053.3965237,
-    "seen": 1795912207.952888,
-    "ast_hash": "312c6a032ff30a0a828cda507188ed9d",
+    "mtime": 1795977357.449849,
+    "seen": 1795977501.2785769,
+    "ast_hash": "12a105434fad38ef982f0b8b0f8ffae9",
     "semantic_hash": ""
   },
   "frontend/src/i18n/useT.ts": {
@@ -648,9 +648,9 @@
     "semantic_hash": "8a6643a420fdad6bfb583523bc6cef16"
   },
   "README.md": {
-    "mtime": 1795912053.3995233,
-    "seen": 1795912207.952888,
-    "ast_hash": "c8b7312f5a8e8133f583ee0c0ec86710",
+    "mtime": 1795977483.8631568,
+    "seen": 1795977501.2885919,
+    "ast_hash": "f65f9259ed18680e1dd34b65cb132b01",
     "semantic_hash": ""
   },
   "docker-compose.brouter.yml": {
